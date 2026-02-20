@@ -1,0 +1,310 @@
+:root {
+
+  /* ===== LIGHT MODE (SALMON / ROSA) ===== */
+  --bg-light: #fff5f7;
+  --text-light: #4a2c2a;
+  --card-light: rgba(255, 228, 230, 0.7);
+  --accent-light: #ff8fa3;
+  --accent-light-soft: #ffc2d1;
+
+  /* ===== DARK MODE ===== */
+  --bg-dark: #0c182a;
+  --text-dark: #f1f5f9;
+  --card-dark: rgba(44,62,80,0.6);
+  --accent-dark: #00c3ff;
+}
+
+/* ================= BASE ================= */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding-top: 20px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.light-mode {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+.dark-mode {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.75) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.light-mode .navbar {
+  background: rgba(255, 214, 221, 0.85) !important;
+  border-bottom: 1px solid rgba(255, 143, 163, 0.4);
+}
+
+.dark-mode .nav-link {
+  color: var(--text-dark) !important;
+}
+
+.light-mode .nav-link:hover {
+  color: var(--accent-light) !important;
+}
+
+.dark-mode .nav-link:hover {
+  color: var(--accent-dark) !important;
+}
+
+.navbar .navbar-brand {
+  color: #8B4513 !important;
+}
+
+.navbar .navbar-brand:hover {
+  color: #A0522D !important;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  padding-top: 140px;
+  padding-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 100px;
+  }
+}
+
+.light-mode .hero {
+  background:
+    radial-gradient(circle at 20% 30%, #ff8fa333, transparent),
+    radial-gradient(circle at 80% 70%, #ffc2d133, transparent);
+}
+
+.dark-mode .hero {
+  background:
+    radial-gradient(circle at 20% 30%, #00c3ff22, transparent),
+    radial-gradient(circle at 80% 70%, #007bff22, transparent);
+}
+
+.profile-img {
+  max-width: 250px;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 6px solid #2c3e50;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.profile-img:hover {
+  transform: scale(1.05);
+}
+
+/* ================= GLASS CARDS ================= */
+
+.card {
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.4);
+  transition: all 0.3s ease;
+}
+
+.light-mode .card {
+  background: var(--card-light);
+}
+
+.dark-mode .card {
+  background: var(--card-dark);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ================= CAROUSEL ================= */
+
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 0;
+}
+
+.carousel-track {
+  display: flex;
+  align-items: center;
+  transition: transform 0.5s ease-in-out;
+}
+
+.project-card {
+  min-width: 300px;
+  height: 400px;
+  margin: 0 20px;
+  perspective: 1000px;
+  opacity: 0.3;
+  transform: scale(0.75);
+  transition: all 0.4s ease;
+}
+
+.project-card.active {
+  opacity: 1;
+  transform: scale(1.15);
+  z-index: 5;
+}
+
+.project-card:hover {
+  transform: scale(1.18);
+}
+
+/* ================= FLIP CARD ================= */
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.project-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.card-front {
+  background: white;
+}
+
+.dark-mode .card-front {
+  background: #1e293b;
+}
+
+.card-front img {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+}
+
+.card-back {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: white;
+  transform: rotateY(180deg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ================= BOTONES CARRUSEL ================= */
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(44,62,80,0.9);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 20;
+  transition: 0.3s;
+}
+
+/* POSICIÓN CORRECTA */
+.carousel-btn.left {
+  left: 15px;
+}
+
+.carousel-btn.right {
+  right: 15px;
+}
+
+.carousel-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+  background: var(--accent-dark);
+}
+
+/* ================= HABILIDADES ================= */
+
+.habilidades-section {
+  padding: 80px 0;
+}
+
+.skills-box {
+  padding: 30px;
+  border-radius: 20px;
+  transition: 0.3s ease;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.skill-card {
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.skill-card i {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.skill-card p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.light-mode .skills-box {
+  background: #fff5f7;
+  box-shadow: 0 10px 25px rgba(255, 182, 193, 0.15);
+}
+
+.light-mode .skill-card {
+  background: #ffe4ec;
+}
+
+.light-mode .skill-card:hover {
+  transform: translateY(-5px);
+  background: #ffd1dc;
+}
+
+.dark-mode .skills-box {
+  background: #1e293b;
+}
+
+.dark-mode .skill-card {
+  background: #334155;
+}
+
+.dark-mode .skill-card:hover {
+  transform: translateY(-5px);
+  background: #475569;
+}
